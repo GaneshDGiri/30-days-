@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+body {
+  @apply text-gray-900 transition-colors duration-300;
+  /* Light mode: Uses a 80% to 90% white overlay to keep text readable against the image */
+  background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(249, 250, 251, 0.95)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+.dark body {
+  @apply text-gray-100;
+  /* Dark mode: Uses a dark gray overlay to match your dark theme */
+  background-image: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.95)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');
+}
