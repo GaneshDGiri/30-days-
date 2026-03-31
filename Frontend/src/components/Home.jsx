@@ -8,6 +8,9 @@ export default function Home() {
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
   const [formStatus, setFormStatus] = useState('');
 
+  // Reusable Tailwind class for inputs to ensure text is always visible
+  const inputClasses = "w-full p-2 border rounded-lg bg-white text-gray-900 dark:bg-gray-900 dark:border-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-blue-500 transition-colors dark:placeholder-gray-400";
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -39,7 +42,7 @@ export default function Home() {
     <div className="space-y-20">
       <section className="flex flex-col md:flex-row items-center gap-10 py-10">
         <div className="flex-1 space-y-6 text-center md:text-left">
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight">
+          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight dark:text-white">
             Hi, I'm <span className="text-blue-600">{profile.name}</span>
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
@@ -47,17 +50,13 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap gap-2 justify-center md:justify-start">
             {profile.skills.map(skill => (
-              <span key={skill} className="px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded-full text-sm font-medium">
+              <span key={skill} className="px-3 py-1 bg-gray-200 dark:bg-gray-700 dark:text-gray-200 rounded-full text-sm font-medium">
                 {skill}
               </span>
             ))}
           </div>
         </div>
         <div className="w-64 h-64 md:w-80 md:h-80 shrink-0">
-          {/* Upload an image file directly via the Admin panel. 
-            Ensure the chosen image shows your real face, body, and hair exactly as they are — 
-            keeping your true facial features, proportions, and skin tone, with an updo hairstyle.
-          */}
           <img 
             src={profile.image?.startsWith('/uploads') 
               ? `http://localhost:5000${profile.image}` 
@@ -70,9 +69,9 @@ export default function Home() {
       </section>
 
       <section>
-        <h2 className="text-3xl font-bold mb-8 border-b-2 border-blue-500 inline-block pb-2">My Work</h2>
+        <h2 className="text-3xl font-bold mb-8 border-b-2 border-blue-500 inline-block pb-2 dark:text-white">My Work</h2>
         {projects.length === 0 ? (
-          <p className="text-gray-500">No projects added yet.</p>
+          <p className="text-gray-500 dark:text-gray-400">No projects added yet.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projects.map(project => (
@@ -83,26 +82,26 @@ export default function Home() {
       </section>
 
       <section className="max-w-2xl mx-auto pb-10">
-        <h2 className="text-3xl font-bold mb-8 border-b-2 border-blue-500 inline-block pb-2">Get in Touch</h2>
+        <h2 className="text-3xl font-bold mb-8 border-b-2 border-blue-500 inline-block pb-2 dark:text-white">Get in Touch</h2>
         <div className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
           <form onSubmit={handleContactSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-1">Name</label>
-              <input required type="text" value={contactForm.name} onChange={e => setContactForm({...contactForm, name: e.target.value})} className="w-full p-2 border rounded dark:bg-gray-900 dark:border-gray-700 outline-none focus:ring-2 focus:ring-blue-500 transition-colors" />
+              <label className="block text-sm font-medium mb-1 dark:text-gray-300">Name</label>
+              <input required type="text" value={contactForm.name} onChange={e => setContactForm({...contactForm, name: e.target.value})} className={inputClasses} />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Email</label>
-              <input required type="email" value={contactForm.email} onChange={e => setContactForm({...contactForm, email: e.target.value})} className="w-full p-2 border rounded dark:bg-gray-900 dark:border-gray-700 outline-none focus:ring-2 focus:ring-blue-500 transition-colors" />
+              <label className="block text-sm font-medium mb-1 dark:text-gray-300">Email</label>
+              <input required type="email" value={contactForm.email} onChange={e => setContactForm({...contactForm, email: e.target.value})} className={inputClasses} />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Message</label>
-              <textarea required rows="4" value={contactForm.message} onChange={e => setContactForm({...contactForm, message: e.target.value})} className="w-full p-2 border rounded dark:bg-gray-900 dark:border-gray-700 outline-none focus:ring-2 focus:ring-blue-500 transition-colors"></textarea>
+              <label className="block text-sm font-medium mb-1 dark:text-gray-300">Message</label>
+              <textarea required rows="4" value={contactForm.message} onChange={e => setContactForm({...contactForm, message: e.target.value})} className={inputClasses}></textarea>
             </div>
             <button type="submit" className="w-full py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition">
               Send Message
             </button>
             {formStatus && (
-              <p className={`text-center mt-4 font-medium ${formStatus.includes('success') ? 'text-green-600' : 'text-blue-600'}`}>
+              <p className={`text-center mt-4 font-medium ${formStatus.includes('success') ? 'text-green-500' : 'text-blue-500'}`}>
                 {formStatus}
               </p>
             )}
